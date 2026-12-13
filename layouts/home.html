@@ -1,5 +1,6 @@
 {{ define "main" }}
   {{ $data := .Site.Data.page }}
+  {{ $intro := "videos/v15/glycoverse-introduction.mp4" | relURL }}
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
@@ -10,8 +11,8 @@
           <a class="btn primary" href="{{ $data.hero.primary_cta.url }}">
             {{ $data.hero.primary_cta.text }} {{ partial "icon.html" "arrow" }}
           </a>
-          <a class="btn secondary" id="video" href="{{ "videos/glycoverse-introduction-web.mp4" | relURL }}" aria-haspopup="dialog">
-            {{ partial "icon.html" "play" }} Watch intro <span class="duration">0:59</span>
+          <a class="btn secondary" id="video" href="{{ $intro }}" aria-haspopup="dialog">
+            {{ partial "icon.html" "play" }} Watch intro <span class="duration">1:00</span>
           </a>
         </div>
       </div>
@@ -34,10 +35,10 @@
       <form method="dialog">
         <button aria-label="Close video">{{ partial "icon.html" "close" }}</button>
       </form>
-      <video class="intro-video-player" controls playsinline preload="none" width="1920" height="1080" poster="{{ "videos/glycoverse-introduction.jpg" | relURL }}" aria-label="Glycoverse introduction video">
-        <source src="{{ "videos/glycoverse-introduction-hls/index.m3u8" | relURL }}" type="application/vnd.apple.mpegurl">
-        <source src="{{ "videos/glycoverse-introduction-web.mp4" | relURL }}" type="video/mp4">
-        Your browser does not support embedded video. <a href="{{ "videos/glycoverse-introduction-web.mp4" | relURL }}">Download the Glycoverse introduction</a>.
+      <video class="intro-video-player" controls playsinline preload="metadata" width="1600" height="900" poster="{{ "videos/v15/glycoverse-introduction.webp" | relURL }}" aria-label="Glycoverse introduction video">
+        <source src="{{ "videos/v15/glycoverse-introduction-hevc.mp4" | relURL }}" type='video/mp4; codecs="hvc1.2.4.L120.90, mp4a.40.2"'>
+        <source src="{{ $intro }}" type="video/mp4">
+        Your browser does not support embedded video. <a href="{{ $intro }}">Download the Glycoverse introduction</a>.
       </video>
     </dialog>
   </section>
