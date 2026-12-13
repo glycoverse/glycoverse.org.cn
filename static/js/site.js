@@ -1,4 +1,40 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.querySelector('.nav-toggle');
+  const header = document.querySelector('.site-header');
+  const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+  });
+  document.addEventListener('click', (event) => {
+    if (!toggle.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!header.contains(event.target)) closeMenu();
+  });
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+
+  const dialog = document.querySelector('.intro-dialog');
+  if (dialog?.showModal) {
+    const video = dialog.querySelector('video');
+    document.getElementById('video').addEventListener('click', (event) => {
+      event.preventDefault();
+      dialog.showModal();
+      // Native controls remain available if the browser declines playback.
+      video.play().catch(() => {});
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => video.pause());
+  }
+
   document.querySelectorAll('[data-code-workbench]').forEach((workbench) => {
     const tabs = Array.from(workbench.querySelectorAll('[role="tab"]'));
     const panels = Array.from(workbench.querySelectorAll('[role="tabpanel"]'));

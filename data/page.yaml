@@ -1,20 +1,11 @@
 hero:
-  kicker: "The Glycoverse Ecosystem"
-  title: "Glyco-omics, thoughtfully connected."
+  kicker: "Open-source R ecosystem"
+  title: "Glyco-omics, thoughtfully"
+  accent: "connected."
   description: "A cohesive R ecosystem that turns experimental data and glycan structures into clear, reproducible biological insight."
   primary_cta:
     text: "Explore packages"
     url: "#packages"
-  secondary_cta:
-    text: "View on GitHub"
-    url: "https://github.com/glycoverse"
-  highlight:
-    title: "glycoverse"
-    description: "A unified approach to glyco-omics workflows"
-    items:
-      - "Shared data contracts"
-      - "Composable analysis steps"
-      - "Open documentation"
 sections:
   - id: "entrance"
     title: "Entrance Packages"

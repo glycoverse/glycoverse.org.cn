@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 620" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#5492f6" stop-opacity=".35"/>
+      <stop offset=".32" stop-color="#78a9f5" stop-opacity=".12"/>
+      <stop offset=".7" stop-color="#558af1" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#548ef2"/>
+    </linearGradient>
+    <path id="wave" d="M-10 470C260 695 475 672 690 505S957 254 1224 332Q1360 380 1480 114"/>
+    <g id="layer">
+      <use xlink:href="#wave"/>
+      <use xlink:href="#wave" transform="matrix(1 .003 0 1.012 0 1)"/>
+      <use xlink:href="#wave" transform="matrix(1 .006 0 1.024 0 2)"/>
+      <use xlink:href="#wave" transform="matrix(1 .009 0 1.036 0 3)"/>
+      <use xlink:href="#wave" transform="matrix(1 .012 0 1.048 0 4)"/>
+      <use xlink:href="#wave" transform="matrix(1 .015 0 1.060 0 5)"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#ink)" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 8" opacity=".47">
+    <use xlink:href="#layer"/>
+    <use xlink:href="#layer" transform="matrix(1 .018 0 1.072 0 6)"/>
+    <use xlink:href="#layer" transform="matrix(1 .036 0 1.144 0 12)"/>
+    <use xlink:href="#layer" transform="matrix(1 .054 0 1.216 0 18)"/>
+    <use xlink:href="#layer" transform="matrix(1 .072 0 1.288 0 24)"/>
+  </g>
+</svg>

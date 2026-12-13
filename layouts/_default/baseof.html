@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="Glycoverse is a cohesive suite of R packages for glyco-omics data and glycan structure analysis.">
+  <link rel="icon" href="{{ "images/mark.svg" | relURL }}" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/dm-sans-latin-wght-normal.woff2" | relURL }}" crossorigin>
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
   <script src="{{ "js/site.js" | relURL }}" defer></script>
   {{ if hugo.IsProduction }}
@@ -13,39 +15,45 @@
   {{ end }}
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <div class="container nav-bar">
-        <a href="{{ "/" | relURL }}" class="brand">
-          <span class="brand-title">Glycoverse</span>
-        </a>
-        <nav class="primary-nav">
-          <a href="#packages">Packages</a>
-          <a href="#snippets">Examples</a>
-          <a href="#resources">Resources</a>
-          <a class="nav-cta" href="https://github.com/glycoverse" target="_blank" rel="noopener">GitHub</a>
-        </nav>
+  <a href="#top" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="{{ "/" | relURL }}" class="brand">
+        <img src="{{ "images/mark.svg" | relURL }}" width="40" height="35" alt="">
+        Glycoverse
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" hidden>
+        {{ partial "icon.html" "menu" }}
+        {{ partial "icon.html" "close" }}
+      </button>
+      <nav class="primary-nav" id="navigation" aria-label="Main">
+        <a href="#packages">Packages</a>
+        <a href="#snippets">Examples</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/glycoverse" target="_blank" rel="noopener">
+        {{ partial "icon.html" "github" }} GitHub {{ partial "icon.html" "external" }}
+      </a>
+    </div>
+  </header>
+  <main id="top">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer" id="resources">
+    <div class="container footer-content">
+      <div>
+        <h2>Stay connected</h2>
+        <p>Follow the development of the Glycoverse ecosystem and contribute to open glyco-omics tooling.</p>
       </div>
-    </header>
-    <main>
-      {{ block "main" . }}{{ end }}
-    </main>
-    <footer class="site-footer" id="resources">
-      <div class="container footer-content">
-        <div>
-          <h2>Stay connected</h2>
-          <p>Follow the development of the Glycoverse ecosystem and contribute to open glyco-omics tooling.</p>
-        </div>
-        <div class="footer-links">
-          <a href="https://github.com/glycoverse" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:info@glycoverse.org">Contact</a>
-          <a href="https://github.com/glycoverse/glycoverse" target="_blank" rel="noopener">Workflow guide</a>
-        </div>
+      <div class="footer-links">
+        <a href="https://github.com/glycoverse" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:info@glycoverse.org">Contact</a>
+        <a href="https://github.com/glycoverse/glycoverse" target="_blank" rel="noopener">Workflow guide</a>
       </div>
-      <div class="container footer-meta">
-        <span>&copy; {{ now.Year }} Glycoverse contributors. Released under an open-source license.</span>
-      </div>
-    </footer>
-  </div>
+    </div>
+    <div class="container footer-meta">
+      <span>&copy; {{ now.Year }} Glycoverse contributors. Released under an open-source license.</span>
+    </div>
+  </footer>
 </body>
 </html>
