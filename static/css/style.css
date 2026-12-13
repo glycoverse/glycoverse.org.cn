@@ -47,6 +47,7 @@ p {
 
 body {
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 a,
@@ -94,6 +95,7 @@ button {
 
 /* Navigation */
 .site-header {
+  container-type: inline-size;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -220,7 +222,7 @@ button {
 
 .hero h1 {
   margin: 20px 0 22px;
-  font-size: clamp(3.2rem, 5.85vw, 5.125rem);
+  font-size: min(15cqi, 5.125rem);
   font-weight: 680;
   letter-spacing: -.058em;
   line-height: 1.04;
@@ -304,7 +306,7 @@ button {
   position: absolute;
   inset: 0;
   width: 100%;
-  font: 500 15px var(--font-mono);
+  font: 500 clamp(15px, 32px - 1.25vw, 21px) var(--font-mono);
 }
 
 .hero-art text {
@@ -393,27 +395,19 @@ body:has(.intro-dialog[open]) {
     grid-template-columns: 50% 50%;
   }
 
-  .hero h1 {
-    font-size: 6.7vw;
-  }
-
   .hero-art {
     width: 106%;
   }
-
-  .hero-art svg {
-    font-size: 21px;
-  }
 }
 
-@media (max-width: 760px) {
+@container (max-width: 47.5rem) {
   .nav-bar {
     gap: 10px;
     flex-wrap: wrap;
   }
 
   .brand {
-    font-size: 1.32rem;
+    font-size: min(1.32rem, 7.3vw);
     gap: 7px;
   }
 
@@ -442,7 +436,6 @@ body:has(.intro-dialog[open]) {
     order: 1;
     height: 44px;
     width: 44px;
-    margin-right: -9px;
   }
 
   .primary-nav {
@@ -467,7 +460,17 @@ body:has(.intro-dialog[open]) {
   .nav-toggle:not([hidden])[aria-expanded="false"] + .primary-nav {
     display: none;
   }
+}
 
+@container (max-width: 23rem) {
+  .nav-cta {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+  }
+}
+
+@media (max-width: 760px) {
   .hero {
     background:
       url("../images/waves.svg") right bottom / 170% 52% no-repeat,
@@ -486,7 +489,7 @@ body:has(.intro-dialog[open]) {
   }
 
   .hero h1 {
-    font-size: clamp(2.85rem, 13vw, 4.6rem);
+    font-size: min(15cqi, 4.6rem);
     margin: 16px 0;
   }
 
@@ -511,14 +514,6 @@ body:has(.intro-dialog[open]) {
   }
 }
 
-@media (max-width: 365px) {
-  .nav-cta {
-    font-size: 0;
-    gap: 0;
-    width: 44px;
-  }
-}
-
 /* Section headings */
 .snippets,
 .packages {
@@ -539,7 +534,7 @@ body:has(.intro-dialog[open]) {
 
 .section-intro h2 {
   margin-top: 12px;
-  font-size: clamp(2rem, 3.42vw, 3.04rem);
+  font-size: clamp(min(2rem, 14vw), 3.42vw, 3.04rem);
   letter-spacing: -.052em;
   font-weight: 670;
   line-height: 1.12;
@@ -555,12 +550,14 @@ body:has(.intro-dialog[open]) {
 
 /* Code examples */
 .code-workbench {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: clamp(275px, 26vw, 348px) minmax(0, 1fr);
   gap: clamp(24px, 3vw, 48px);
 }
 
 .code-nav {
+  min-width: 0;
   display: grid;
   align-self: start;
   gap: 6px;
@@ -849,6 +846,12 @@ body:has(.intro-dialog[open]) {
   }
 }
 
+@container (max-width: 17rem) {
+  .code-nav {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Package directory */
 .packages {
   background: var(--bg);
@@ -936,7 +939,6 @@ body:has(.intro-dialog[open]) {
   font-size: 1.32rem;
   line-height: 1.25;
   letter-spacing: -.035em;
-  overflow-wrap: anywhere;
 }
 
 .package-tagline {
@@ -957,7 +959,8 @@ body:has(.intro-dialog[open]) {
 
 .package-actions {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  column-gap: 24px;
   padding-top: 6px;
   border-top: 1px solid #e8eef7;
   color: var(--muted);
@@ -1004,7 +1007,7 @@ body:has(.intro-dialog[open]) {
 
 .footer-content h2 {
   margin-bottom: 12px;
-  font-size: 2.1rem;
+  font-size: min(2.1rem, 14vw);
   line-height: 1.2;
   letter-spacing: -.04em;
 }
