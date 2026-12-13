@@ -900,13 +900,12 @@ body:has(.intro-dialog[open]) {
 }
 
 .package-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
 .package-card {
-  flex: 1 1 calc((100% - 40px) / 3);
   min-width: 0;
   padding: 24px 24px 10px;
   display: flex;
@@ -1050,8 +1049,8 @@ body:has(.intro-dialog[open]) {
 }
 
 @media (max-width: 1100px) {
-  .package-card {
-    flex-basis: calc((100% - 20px) / 2);
+  .package-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-content {
@@ -1063,7 +1062,6 @@ body:has(.intro-dialog[open]) {
 
 @media (max-width: 760px) {
   .package-grid {
-    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
