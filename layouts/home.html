@@ -45,9 +45,11 @@
   <section class="snippets" id="snippets">
     <div class="container">
       <div class="section-intro">
-        <p class="section-kicker">Explore the release API</p>
-        <h2>One ecosystem. Every step.</h2>
-        <p class="section-description">Choose a task to see how released Glycoverse packages turn complex glyco-omics work into readable R code.</p>
+        <div>
+          <p class="section-kicker">{{ partial "icon.html" "code" }} Code examples</p>
+          <h2>One ecosystem. Every step.</h2>
+        </div>
+        <p class="section-description">Choose a task to see how released Glycoverse packages work together in R.</p>
       </div>
 
       <div class="code-workbench" data-code-workbench>
@@ -78,11 +80,13 @@
           </button>
         </div>
 
-        <div class="editor" aria-live="polite">
+        <div class="editor">
           <div class="editor-bar">
             <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="editor-filename" data-editor-filename>01-import.R</span>
-            <span class="release-badge">release API</span>
+            <button type="button" class="copy-code" hidden>
+              {{ partial "icon.html" "copy" }} <span aria-live="polite">Copy</span>
+            </button>
           </div>
           <div class="editor-panel" id="snippet-import" role="tabpanel" aria-labelledby="tab-import">
             {{ highlight "library(glyread)\n\n# Read pGlyco3 + pGlycoQuant output directly into\n# a validated glyexp::GlycoproteomicSE container.\nexp <- read_pglyco3_pglycoquant(\n  \"Quant.spectra.list\",\n  sample_info = \"sample_info.csv\",\n  quant_method = \"label-free\",\n  glycan_type = \"N\"\n)\n\nexp" "r" "" }}

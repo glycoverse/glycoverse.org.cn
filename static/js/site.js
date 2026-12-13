@@ -39,6 +39,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabs = Array.from(workbench.querySelectorAll('[role="tab"]'));
     const panels = Array.from(workbench.querySelectorAll('[role="tabpanel"]'));
     const filename = workbench.querySelector('[data-editor-filename]');
+    const copy = workbench.querySelector('.copy-code');
+    const label = copy.querySelector('span');
+    let resetLabel;
+
+    if (navigator.clipboard?.writeText) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        const code = workbench.querySelector('[role="tabpanel"]:not([hidden]) code');
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          label.textContent = 'Copied';
+        } catch {
+          label.textContent = 'Copy failed';
+        }
+        clearTimeout(resetLabel);
+        resetLabel = setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+      });
+    }
 
     const selectTab = (tab, moveFocus = false) => {
       tabs.forEach((candidate) => {
@@ -52,9 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.hidden = panel.id !== tab.getAttribute('aria-controls');
       });
 
-      if (filename) {
-        filename.textContent = tab.dataset.file;
-      }
+      filename.textContent = tab.dataset.file;
+      label.textContent = 'Copy';
 
       if (moveFocus) {
         tab.focus();
