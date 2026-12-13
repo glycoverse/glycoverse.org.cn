@@ -35,7 +35,9 @@
       <form method="dialog">
         <button aria-label="Close video">{{ partial "icon.html" "close" }}</button>
       </form>
-      <video class="intro-video-player" controls playsinline preload="metadata" width="1600" height="900" poster="{{ "videos/v15/glycoverse-introduction.webp" | relURL }}" aria-label="Glycoverse introduction video">
+      <video class="intro-video-player" controls playsinline preload="metadata" width="1280" height="720" poster="{{ "videos/v15/glycoverse-introduction.webp" | relURL }}" aria-label="Glycoverse introduction video">
+        <source src="{{ "videos/v15/hevc/index.m3u8" | relURL }}" type='application/vnd.apple.mpegurl; codecs="hvc1.2.4.L93.90, mp4a.40.2"'>
+        <source src="{{ "videos/v15/avc/index.m3u8" | relURL }}" type="application/vnd.apple.mpegurl">
         <source src="{{ "videos/v15/glycoverse-introduction-hevc.mp4" | relURL }}" type='video/mp4; codecs="hvc1.2.4.L120.90, mp4a.40.2"'>
         <source src="{{ $intro }}" type="video/mp4">
         Your browser does not support embedded video. <a href="{{ $intro }}">Download the Glycoverse introduction</a>.
