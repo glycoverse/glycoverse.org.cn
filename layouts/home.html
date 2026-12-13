@@ -136,7 +136,7 @@
             <div class="package-card-header">
               <img src="{{ printf "images/logos/%s.png" (lower $pkg.name) | relURL }}" alt="" width="54" height="62" loading="lazy">
               <div>
-                <h4>{{ $pkg.name }}</h4>
+                <h4>{{ $pkg.name }}{{ with $pkg.status }} <span class="package-status">{{ . }}</span>{{ end }}</h4>
                 <p class="package-tagline">{{ $pkg.tagline }}</p>
               </div>
             </div>

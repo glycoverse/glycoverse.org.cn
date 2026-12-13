@@ -940,6 +940,19 @@ body:has(.intro-dialog[open]) {
   letter-spacing: -.035em;
 }
 
+.package-status {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #edf4ff;
+  color: var(--blue-hover);
+  font-size: .76rem;
+  font-weight: 580;
+  letter-spacing: normal;
+}
+
 .package-tagline {
   margin-top: 5px;
   font-size: .925rem;
