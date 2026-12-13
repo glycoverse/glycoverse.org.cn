@@ -118,35 +118,41 @@
   <section class="packages" id="packages">
     <div class="container">
       <div class="section-intro">
-        <p class="section-kicker">Meet the packages</p>
-        <h2>Designed to work together.</h2>
-        <p class="section-description">Use the whole ecosystem or compose only the focused tools your analysis needs.</p>
+        <div>
+          <p class="section-kicker">{{ partial "icon.html" "package" }} R packages</p>
+          <h2>Designed to work together.</h2>
+        </div>
+        <p class="section-description">Use the whole ecosystem or choose the packages you need for your analysis.</p>
       </div>
       {{ range $section := $data.sections }}
-      <div class="package-section" id="{{ $section.id }}">
+      <section class="package-section" id="{{ $section.id }}">
         <div class="package-header">
-          <p class="package-label">{{ $section.title }}</p>
+          <h3>{{ $section.title }} <span>{{ len $section.packages }}</span></h3>
           <p>{{ $section.description }}</p>
         </div>
         <div class="package-grid">
           {{ range $pkg := $section.packages }}
           <article class="package-card">
             <div class="package-card-header">
-              <img src="{{ with $pkg.logo }}{{ . }}{{ else }}{{ printf "images/logos/%s.png" (lower $pkg.name) | relURL }}{{ end }}" alt="{{ $pkg.name }} logo" loading="lazy">
+              <img src="{{ printf "images/logos/%s.png" (lower $pkg.name) | relURL }}" alt="" width="54" height="62" loading="lazy">
               <div>
-                <h3>{{ $pkg.name }}</h3>
+                <h4>{{ $pkg.name }}</h4>
                 <p class="package-tagline">{{ $pkg.tagline }}</p>
               </div>
             </div>
             <p class="package-description">{{ $pkg.description }}</p>
             <div class="package-actions">
-              <a href="{{ $pkg.docs }}" target="_blank" rel="noopener">Docs <span aria-hidden="true">↗</span></a>
-              <a href="{{ $pkg.github }}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="{{ $pkg.docs }}" aria-label="{{ $pkg.name }} Docs" target="_blank" rel="noopener">
+                {{ partial "icon.html" "book" }} Docs
+              </a>
+              <a href="{{ $pkg.github }}" aria-label="{{ $pkg.name }} on GitHub" target="_blank" rel="noopener">
+                {{ partial "icon.html" "github" }} GitHub
+              </a>
             </div>
           </article>
           {{ end }}
         </div>
-      </div>
+      </section>
       {{ end }}
     </div>
   </section>

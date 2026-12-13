@@ -55,7 +55,6 @@ sections:
         description: "Gene-set and glycan-centric enrichment for connecting differential glycosylation to biology."
         docs: "https://glycoverse.github.io/glyfun/"
         github: "https://github.com/glycoverse/glyfun"
-        logo: "https://glycoverse.github.io/glyfun/logo.png"
   - id: "structure"
     title: "Glycan Structure Analysis"
     description: "Connect biological meaning to glycan compositions, motifs, and enzyme pathways with interoperable libraries."
