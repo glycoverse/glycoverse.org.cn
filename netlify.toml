@@ -22,7 +22,7 @@ for = '/videos/v15/*'
 Cache-Control = 'public, max-age=31536000, immutable'
 
 [[headers]]
-for = '/videos/v15/:codec/index.m3u8'
+for = '/videos/v15/:codec/*.m3u8'
 [headers.values]
 Content-Type = 'application/vnd.apple.mpegurl'
 
